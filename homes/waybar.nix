@@ -13,6 +13,7 @@
           "sway/workspaces"
         ];
         modules-center = [
+          "sway/mode"
           "custom/notification"
         ];
         modules-right = [
@@ -144,6 +145,11 @@
             "on-scroll-down" = "shift_down";
           };
         };
+        "sway/mode" = {
+          format = "{}";
+          tooltip = false;
+          max-length = 20;
+        };
         "custom/notification" = {
           exec = "${pkgs.swaynotificationcenter}/bin/swaync-client -swb";
           return-type = "json";
@@ -198,7 +204,7 @@
       }
 
       #cpu, #memory, #temperature, #battery, #clock, #pulseaudio,
-      #network, #custom-notification, #idle_inhibitor, #tray {
+      #network, #mode, #custom-notification, #idle_inhibitor, #tray {
         padding: 0 8px;
       }
 
@@ -253,6 +259,10 @@
 
       #temperature.critical {
         color: #FF5555;
+      }
+
+      #mode {
+        color: #F1FA8C;
       }
 
       #custom-notification {
